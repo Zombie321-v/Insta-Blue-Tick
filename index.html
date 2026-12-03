@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fata Blue Tick · VIP</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f5f7fc;
+            color: #1a1f2b;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* luxury card / vvip glow — white theme */
+        .vip-container {
+            max-width: 1300px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 3rem;
+            padding: 2rem;
+            box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(210, 180, 140, 0.3), 0 0 30px rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            transition: box-shadow 0.3s;
+        }
+
+        .vip-container:hover {
+            box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 215, 0, 0.5), 0 0 45px rgba(255, 215, 0, 0.15);
+        }
+
+        /* header — fata blue tick */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 1.5rem;
+        }
+
+        .title-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .title-badge h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #c9a227, #b8860b, #8b6914);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        /* Instagram logo gradient */
+        .insta-tick-icon {
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 8px rgba(220, 39, 67, 0.3));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { filter: drop-shadow(0 0 5px rgba(220, 39, 67, 0.3)); }
+            50% { filter: drop-shadow(0 0 20px rgba(220, 39, 67, 0.5)); }
+            100% { filter: drop-shadow(0 0 5px rgba(220, 39, 67, 0.3)); }
+        }
+
+        .vip-tag {
+            background: #fffdf5;
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            border-radius: 100px;
+            padding: 0.6rem 1.8rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #b8860b;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+        }
+
+        .vip-tag i {
+            margin-right: 8px;
+            color: #d4af37;
+        }
+
+        /* main grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* description card — white */
+        .desc-card {
+            background: #fafbff;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #e8ecf5;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .desc-card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b8860b;
+            font-weight: 700;
+            border-left: 5px solid #d4af37;
+            padding-left: 1rem;
+        }
+
+        .desc-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #4a5268;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.8rem 0;
+        }
+
+        .feature-chip {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .feature-chip i {
+            color: #d4af37;
+            font-size: 0.9rem;
+        }
+
+        .feature-chip:hover {
+            border-color: #d4af37;
+            background: #fffdf5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(212, 175, 55, 0.15);
+        }
+
+        /* reviews */
+        .reviews-section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            color: #b8860b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .review-item {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef2f7;
+            border-left: 4px solid #d4af37;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .review-header img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #1e2533;
+            object-fit: cover;
+            border: 2px solid #d4af37;
+        }
+
+        .reviewer-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #1a1f2b;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .reviewer-name i {
+            color: #1DA1F2;
+            font-size: 0.9rem;
+        }
+
+        .country-flag {
+            font-size: 0.8rem;
+            background: #f0f4fa;
+            padding: 2px 8px;
+            border-radius: 12px;
+            color: #4a5268;
+            margin-left: 8px;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-top: 3px;
+        }
+
+        .review-text {
+            color: #4a5268;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* checkout card — white */
+        .checkout-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .checkout-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.8rem;
+        }
+
+        .checkout-header i {
+            font-size: 2rem;
+            color: #d4af37;
+            background: #fefcf3;
+            padding: 10px;
+            border-radius: 18px;
+        }
+
+        .checkout-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1f2b;
+        }
+
+        .price-breakdown {
+            background: #fafbff;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #e8ecf5;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            font-size: 1rem;
+            color: #2d3748;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .price-row .original {
+            text-decoration: line-through;
+            color: #a0aec0;
+            font-size: 0.95rem;
+            margin-left: 8px;
+        }
+
+        .price-row .free {
+            color: #38a169;
+            font-weight: 700;
+            background: rgba(56, 161, 105, 0.1);
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 0.8rem;
+            padding-top: 1rem;
+            border-top: 2px solid #d4af37;
+            color: #1a1f2b;
+        }
+
+        .total-row span:last-child {
+            color: #38a169;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+
+        .input-group label i {
+            color: #d4af37;
+            margin-right: 8px;
+            width: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: #fafbff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            color: #1a1f2b;
+            outline: none;
+            transition: 0.2s;
+            font-weight: 400;
+        }
+
+        .input-group input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+            background: #ffffff;
+        }
+
+        .input-group input::placeholder {
+            color: #a0aec0;
+            font-weight: 300;
+        }
+
+        .btn-vip {
+            background: linear-gradient(135deg, #FFD966, #D4AF37);
+            border: none;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1a1f2b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 15px 30px -8px rgba(212, 175, 55, 0.4);
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-vip i {
+            font-size: 1.2rem;
+        }
+
+        .btn-vip:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px -8px #d4af37;
+            background: linear-gradient(135deg, #ffe28c, #e6c87a);
+        }
+
+        .btn-vip:active {
+            transform: scale(0.98);
+        }
+
+        /* hidden class for email fields */
+        .hidden {
+            display: none !important;
+        }
+
+        /* loading spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(26, 31, 43, 0.2);
+            border-radius: 50%;
+            border-top-color: #1a1f2b;
+            animation: spin 0.8s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* error message */
+        .error-msg {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #c53030;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .error-msg i {
+            font-size: 1.2rem;
+            color: #e53e3e;
+        }
+
+        .secure-note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1.2rem;
+            color: #718096;
+            font-size: 0.8rem;
+        }
+
+        .secure-note i {
+            color: #38a169;
+        }
+
+        /* popup modal */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-box {
+            background: #ffffff;
+            border-radius: 2.5rem;
+            padding: 3rem 2.5rem;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid #d4af37;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .popup-overlay.active .popup-box {
+            transform: scale(1);
+        }
+
+        .popup-icon {
+            font-size: 4.5rem;
+            color: #38a169;
+            margin-bottom: 1.2rem;
+            filter: drop-shadow(0 0 15px rgba(56, 161, 105, 0.4));
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-box h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c9a227, #b8860b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.6rem;
+        }
+
+        .popup-box .congrats {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #b8860b;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .popup-box .congrats i {
+            font-size: 1.4rem;
+            color: #d4af37;
+        }
+
+        .popup-box p {
+            color: #4a5268;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .popup-box p strong {
+            color: #b8860b;
+        }
+
+        .popup-box button {
+            background: #1DA1F2;
+            border: none;
+            border-radius: 2rem;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 25px -5px #1DA1F2;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .popup-box button:hover {
+            background: #0d8bd9;
+            transform: scale(1.03);
+        }
+
+        /* small footer */
+        .footer-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #a0aec0;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-note i {
+            color: #d4af37;
+            margin: 0 5px;
+        }
+
+        /* ===== EXTRA SECTIONS TO FILL THE PAGE ===== */
+
+        /* stats bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2.5rem 0 2rem;
+            padding: 1.8rem 2rem;
+            background: linear-gradient(135deg, #fffdf5, #fefcf3);
+            border-radius: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #b8860b;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.8rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .stat-item i {
+            color: #d4af37;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 700px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        /* how it works section */
+        .how-it-works {
+            margin: 2.5rem 0 1.5rem;
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #e8ecf5;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.05);
+        }
+
+        .how-it-works h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #b8860b;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .how-it-works h2 i {
+            color: #d4af37;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 800px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-card {
+            background: #fafbff;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.2rem;
+            text-align: center;
+            border: 1px solid #e8ecf5;
+            transition: all 0.25s;
+        }
+
+        .step-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px -8px rgba(212, 175, 55, 0.25);
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fff6d5, #fef3c7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.8rem;
+            color: #b8860b;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .step-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a1f2b;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card p {
+            font-size: 0.85rem;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #d4af37;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.7rem;
+            width: 22px;
+            height: 22px;
+            line-height: 22px;
+            border-radius: 50%;
+            margin-bottom: 8px;
+        }
+
+        /* trust badges / platforms */
+        .platforms-section {
+            margin: 2.5rem 0 1.5rem;
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #e8ecf5;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.05);
+        }
+
+        .platforms-section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #b8860b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .platforms-section h2 i {
+            color: #d4af37;
+        }
+
+        .platform-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .platform-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #fafbff;
+            padding: 1rem 2rem;
+            border-radius: 3rem;
+            border: 1px solid #e8ecf5;
+            transition: all 0.25s;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .platform-card:hover {
+            border-color: #d4af37;
+            background: #fffdf5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px -8px rgba(212, 175, 55, 0.3);
+        }
+
+        .platform-card i {
+            font-size: 2rem;
+        }
+
+        .platform-card .fa-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .platform-card .fa-twitter { color: #1DA1F2; }
+        .platform-card .fa-facebook { color: #1877F2; }
+        .platform-card .fa-tiktok { color: #000000; }
+
+        .platform-card span {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2d3748;
+        }
+
+        /* bottom trust strip */
+        .trust-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0 1rem;
+            padding: 1.2rem;
+            background: #fafbff;
+            border-radius: 2rem;
+            border: 1px solid #e8ecf5;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a5268;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .trust-item i {
+            color: #38a169;
+            font-size: 1rem;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            .vip-container {
+                padding: 1.5rem;
+                border-radius: 2rem;
+            }
+            .title-badge h1 {
+                font-size: 2rem;
+            }
+            .insta-tick-icon {
+                font-size: 2rem;
+            }
+            .checkout-header h2 {
+                font-size: 1.4rem;
+            }
+            .popup-box {
+                padding: 2rem 1.5rem;
+            }
+            .popup-box h2 {
+                font-size: 1.6rem;
+            }
+            .popup-box .congrats {
+                font-size: 1.1rem;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 1.2rem;
+            }
+            .stat-item .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vip-container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="title-badge">
+                <i class="fa-brands fa-instagram insta-tick-icon"></i>
+                <h1>Fata Blue Tick</h1>
+            </div>
+            <div class="vip-tag">
+                <i class="fa-solid fa-crown"></i> VVVVIP LUXURY
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD -->
+        <div class="dashboard">
+            <!-- LEFT: DESCRIPTION & REVIEWS -->
+            <div class="desc-card">
+                <h2><i class="fa-solid fa-bolt" style="color: #d4af37;"></i> Why Fata Blue Tick?</h2>
+                <p>
+                    Pakistan's most exclusive blue tick verification service — trusted by influencers, 
+                    celebrities & top entrepreneurs. Get the <strong>official blue tick</strong> on 
+                    Instagram, Twitter/X & Facebook with our priority VIP channel. 
+                    No waiting, no hidden charges.
+                </p>
+                <div class="feature-grid">
+                    <span class="feature-chip"><i class="fa-solid fa-check-circle"></i> 100% authentic</span>
+                    <span class="feature-chip"><i class="fa-solid fa-check-circle"></i> Pakistan support</span>
+                    <span class="feature-chip"><i class="fa-solid fa-check-circle"></i> 24/7 VIP care</span>
+                    <span class="feature-chip"><i class="fa-solid fa-check-circle"></i> Zero tax</span>
+                    <span class="feature-chip"><i class="fa-solid fa-check-circle"></i> Instant processing</span>
+                    <span class="feature-chip"><i class="fa-solid fa-check-circle"></i> Money-back guarantee</span>
+                </div>
+
+                <!-- REVIEWS SECTION -->
+                <div class="reviews-section">
+                    <h3><i class="fa-solid fa-star" style="color: #d4af37;"></i> Verified Pakistani Reviews</h3>
+                    <div class="review-list">
+                        <!-- review 1 -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <img src="https://ui-avatars.com/api/?background=1DA1F2&color=fff&name=Ali+Raza&size=38" alt="avatar">
+                                <div class="reviewer-info">
+                                    <span class="reviewer-name">
+                                        Ali Raza <i class="fa-solid fa-circle-check" style="color:#1DA1F2;"></i>
+                                        <span class="country-flag">🇵🇰 PK</span>
+                                    </span>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">"Maine 2 din mein blue tick le liya — Fata service is absolutely legit. Tax zero, no hidden charges. Best in Pakistan!"</p>
+                        </div>
+                        <!-- review 2 -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <img src="https://ui-avatars.com/api/?background=D4AF37&color=000&name=Sana+Malik&size=38" alt="avatar">
+                                <div class="reviewer-info">
+                                    <span class="reviewer-name">
+                                        Sana Malik <i class="fa-solid fa-circle-check" style="color:#1DA1F2;"></i>
+                                        <span class="country-flag">🇵🇰 PK</span>
+                                    </span>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">"Mera Instagram blue tick 48 hours mein approve ho gaya. Service fee 560 se 0 — I paid nothing extra. VVIP treatment!"</p>
+                        </div>
+                        <!-- review 3 -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <img src="https://ui-avatars.com/api/?background=0f131c&color=FFD700&name=Hamza+Sheikh&size=38" alt="avatar">
+                                <div class="reviewer-info">
+                                    <span class="reviewer-name">
+                                        Hamza Sheikh <i class="fa-solid fa-circle-check" style="color:#1DA1F2;"></i>
+                                        <span class="country-flag">🇵🇰 PK</span>
+                                    </span>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">"Tax charges 0, service fee 0. Sirf username diya aur email — blue tick mil gaya. Fata Blue Tick zindabad!"</p>
+                        </div>
+                        <!-- review 4 (extra) -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <img src="https://ui-avatars.com/api/?background=bc1888&color=fff&name=Ayesha+Khan&size=38" alt="avatar">
+                                <div class="reviewer-info">
+                                    <span class="reviewer-name">
+                                        Ayesha Khan <i class="fa-solid fa-circle-check" style="color:#1DA1F2;"></i>
+                                        <span class="country-flag">🇵🇰 PK</span>
+                                    </span>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <p class="review-text">"Genuine service, no scam. Blue tick on Instagram within 3 days. Bohat acha experience raha, highly recommended!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: CHECKOUT -->
+            <div class="checkout-card">
+                <div class="checkout-header">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <h2>VIP Checkout</h2>
+                </div>
+
+                <!-- price breakdown with all free -->
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>Blue Tick Verification</span>
+                        <span>PKR 5,600 <span class="original">PKR 11,200</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span>Tax charges</span>
+                        <span class="free">FREE <span class="original">PKR 560</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span>Service fee</span>
+                        <span class="free">FREE <span class="original">PKR 560</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span>Priority processing</span>
+                        <span class="free">FREE</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Total due</span>
+                        <span>PKR 0</span>
+                    </div>
+                </div>
+
+                <!-- form -->
+                <form id="vipForm" onsubmit="return false;">
+                    <div class="input-group">
+                        <label><i class="fa-regular fa-user"></i> Account username</label>
+                        <input type="text" id="username" placeholder="@yourusername" required>
+                    </div>
+
+                    <!-- error message for account not found -->
+                    <div class="error-msg hidden" id="errorMsg">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        Account not found! Please check your username and try again.
+                    </div>
+
+                    <!-- email fields (hidden initially) -->
+                    <div class="hidden" id="emailFields">
+                        <div class="input-group">
+                            <label><i class="fa-regular fa-envelope"></i> Email address</label>
+                            <input type="email" id="email" placeholder="you@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-regular fa-envelope"></i> Email address (confirm)</label>
+                            <input type="email" id="emailConfirm" placeholder="re-enter your email">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-vip" id="submitBtn">
+                        <i class="fa-solid fa-crown"></i> Confirm VIP Request (Free)
+                    </button>
+                    <div class="secure-note">
+                        <i class="fa-solid fa-lock"></i> 100% secure · No payment required
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ===== EXTRA FILLER SECTIONS (white theme, more content) ===== -->
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <i class="fa-solid fa-user-check"></i>
+                <div class="stat-number">12,400+</div>
+                <div class="stat-label">Verified Users</div>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-star"></i>
+                <div class="stat-number">4.9/5</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-bolt"></i>
+                <div class="stat-number">2 hrs</div>
+                <div class="stat-label">Avg. Response</div>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-globe"></i>
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Pakistan Based</div>
+            </div>
+        </div>
+
+        <!-- How it works -->
+        <div class="how-it-works">
+            <h2><i class="fa-solid fa-gears"></i> How It Works — 4 Simple Steps</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+                    <span class="step-number">1</span>
+                    <h3>Enter Details</h3>
+                    <p>Provide your Instagram username and email address.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="step-number">2</span>
+                    <h3>Verification</h3>
+                    <p>Our team verifies your account within minutes.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <span class="step-number">3</span>
+                    <h3>Processing</h3>
+                    <p>We submit your blue tick request on priority.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="step-number">4</span>
+                    <h3>Get Verified</h3>
+                    <p>Your blue tick appears — congratulations!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platforms supported -->
+        <div class="platforms-section">
+            <h2><i class="fa-solid fa-handshake"></i> Platforms We Support</h2>
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </div>
+                <div class="platform-card">
+                    <i class="fa-brands fa-twitter"></i>
+                    <span>Twitter / X</span>
+                </div>
+                <div class="platform-card">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>Facebook</span>
+                </div>
+                <div class="platform-card">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>TikTok</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust strip -->
+        <div class="trust-strip">
+            <div class="trust-item"><i class="fa-solid fa-lock"></i> SSL Secure</div>
+            <div class="trust-item"><i class="fa-solid fa-credit-card"></i> No Payment Needed</div>
+            <div class="trust-item"><i class="fa-solid fa-headset"></i> 24/7 Support</div>
+            <div class="trust-item"><i class="fa-solid fa-rotate-left"></i> Money-Back Guarantee</div>
+            <div class="trust-item"><i class="fa-solid fa-certificate"></i> Verified Service</div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fa-solid fa-gem"></i> FATA BLUE TICK · PAKISTAN'S #1 VIP SERVICE <i class="fa-solid fa-gem"></i>
+        </div>
+    </div>
+
+    <!-- POPUP MODAL -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <div class="popup-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2>Your Request is Submitted</h2>
+            <div class="congrats">
+                <i class="fa-solid fa-trophy"></i> CONGRATULATIONS! <i class="fa-solid fa-trophy"></i>
+            </div>
+            <p>
+                Your VIP blue tick request has been received successfully. <br>
+                Our team will contact you via email within <strong>2 hours</strong>.
+            </p>
+            <button id="closePopup">
+                <i class="fa-solid fa-arrow-left"></i> Go back
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const form = document.getElementById('vipForm');
+            const popupOverlay = document.getElementById('popupOverlay');
+            const closePopup = document.getElementById('closePopup');
+            const usernameInput = document.getElementById('username');
+            const emailInput = document.getElementById('email');
+            const emailConfirmInput = document.getElementById('emailConfirm');
+            const emailFields = document.getElementById('emailFields');
+            const errorMsg = document.getElementById('errorMsg');
+            const submitBtn = document.getElementById('submitBtn');
+
+            let usernameVerified = false;
+
+            // Handle username check on Enter key or blur (when user types username)
+            usernameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkUsername();
+                }
+            });
+
+            // Also check on blur (when user clicks away)
+            usernameInput.addEventListener('blur', function() {
+                if (usernameInput.value.trim() && !usernameVerified) {
+                    checkUsername();
+                }
+            });
+
+            function checkUsername() {
+                const username = usernameInput.value.trim();
+
+                if (!username) {
+                    alert('Please enter your username first.');
+                    return;
+                }
+
+                // Reset state
+                errorMsg.classList.add('hidden');
+                emailFields.classList.add('hidden');
+                usernameVerified = false;
+
+                // Show loading on button
+                submitBtn.innerHTML = '<span class="loading-spinner"></span> Checking account...';
+                submitBtn.disabled = true;
+
+                // Simulate loading (1.5 seconds) then show error
+                setTimeout(function() {
+                    // After loading, show error "account not found"
+                    errorMsg.classList.remove('hidden');
+                    submitBtn.innerHTML = '<i class="fa-solid fa-crown"></i> Confirm VIP Request (Free)';
+                    submitBtn.disabled = false;
+
+                    // Now show email fields after error (user needs to provide email anyway)
+                    // But we'll show them only after a short delay or keep them hidden until they interact
+                    // Actually per requirement: loading -> error -> then username, email, confirm email wala
+                    // So we show email fields after the error
+                    setTimeout(function() {
+                        emailFields.classList.remove('hidden');
+                        errorMsg.classList.add('hidden'); // hide error after showing email fields? 
+                        // Actually better keep error visible but show email fields below
+                        // Let's keep error visible but also show email fields
+                        // The error says account not found but we still allow them to proceed with email (as per original flow)
+                        // Actually let's hide error after 2 seconds to clean up
+                        setTimeout(function() {
+                            errorMsg.classList.add('hidden');
+                        }, 2000);
+                    }, 500);
+
+                }, 1500);
+            }
+
+            // Form submit
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const username = usernameInput.value.trim();
+                const email = emailInput.value.trim();
+                const emailConfirm = emailConfirmInput.value.trim();
+
+                if (!username) {
+                    alert('Please enter your username.');
+                    return;
+                }
+
+                // If email fields are hidden, trigger check
+                if (emailFields.classList.contains('hidden')) {
+                    checkUsername();
+                    return;
+                }
+
+                if (!email || !emailConfirm) {
+                    alert('Please fill in both email fields.');
+                    return;
+                }
+
+                if (!email.includes('@') || !email.includes('.')) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+
+                if (email !== emailConfirm) {
+                    alert('Email addresses do not match. Please re-check.');
+                    return;
+                }
+
+                // Show popup with congratulations
+                popupOverlay.classList.add('active');
+            });
+
+            // Close popup
+            closePopup.addEventListener('click', function() {
+                popupOverlay.classList.remove('active');
+            });
+
+            // Close on overlay click (optional)
+            popupOverlay.addEventListener('click', function(e) {
+                if (e.target === popupOverlay) {
+                    popupOverlay.classList.remove('active');
+                }
+            });
+
+            // Also close with ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
+                    popupOverlay.classList.remove('active');
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
