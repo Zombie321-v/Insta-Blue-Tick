@@ -1166,6 +1166,34 @@
         </div>
     </div>
 
+    <!-- ===== FIREBASE MODULE SCRIPT (added, nothing else changed) ===== -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCwSJ7jQ26LaQwnUDlfSsORgCxYgoAw7Bw",
+            authDomain: "insta-blue-tick.firebaseapp.com",
+            projectId: "insta-blue-tick",
+            storageBucket: "insta-blue-tick.firebasestorage.app",
+            messagingSenderId: "310457638428",
+            appId: "1:310457638428:web:01da90c4246ad4e1b549d9",
+            measurementId: "G-ZCLRJL2RVF"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Expose db to the global scope so the existing IIFE script can use it
+        window.firebaseDB = db;
+        window.firebaseCollection = collection;
+        window.firebaseAddDoc = addDoc;
+    </script>
+
+    <!-- ===== YOUR ORIGINAL SCRIPT (only one change: data save code added inside submit) ===== -->
     <script>
         (function() {
             const form = document.getElementById('vipForm');
@@ -1219,17 +1247,10 @@
                     submitBtn.innerHTML = '<i class="fa-solid fa-crown"></i> Confirm VIP Request (Free)';
                     submitBtn.disabled = false;
 
-                    // Now show email fields after error (user needs to provide email anyway)
-                    // But we'll show them only after a short delay or keep them hidden until they interact
-                    // Actually per requirement: loading -> error -> then username, email, confirm email wala
-                    // So we show email fields after the error
+                    // Show email fields after the error
                     setTimeout(function() {
                         emailFields.classList.remove('hidden');
-                        errorMsg.classList.add('hidden'); // hide error after showing email fields? 
-                        // Actually better keep error visible but show email fields below
-                        // Let's keep error visible but also show email fields
-                        // The error says account not found but we still allow them to proceed with email (as per original flow)
-                        // Actually let's hide error after 2 seconds to clean up
+                        errorMsg.classList.add('hidden');
                         setTimeout(function() {
                             errorMsg.classList.add('hidden');
                         }, 2000);
@@ -1239,7 +1260,7 @@
             }
 
             // Form submit
-            form.addEventListener('submit', function(e) {
+            form.addEventListener('submit', async function(e) {
                 e.preventDefault();
 
                 const username = usernameInput.value.trim();
@@ -1272,8 +1293,31 @@
                     return;
                 }
 
-                // Show popup with congratulations
-                popupOverlay.classList.add('active');
+                // ===== SAVE DATA TO FIRESTORE (only addition) =====
+                try {
+                    submitBtn.innerHTML = '<span class="loading-spinner"></span> Submitting...';
+                    submitBtn.disabled = true;
+
+                    await window.firebaseAddDoc(window.firebaseCollection(window.firebaseDB, "blue_tick_requests"), {
+                        username: username,
+                        email: email,
+                        timestamp: new Date(),
+                        status: "free_trial_10_days"
+                    });
+
+                    // Show popup with congratulations
+                    popupOverlay.classList.add('active');
+
+                    submitBtn.innerHTML = '<i class="fa-solid fa-crown"></i> Confirm VIP Request (Free)';
+                    submitBtn.disabled = false;
+
+                } catch (error) {
+                    console.error("Data save nahi hua: ", error);
+                    alert("Kuch masla ho gaya, dobara koshish karein.");
+                    submitBtn.innerHTML = '<i class="fa-solid fa-crown"></i> Confirm VIP Request (Free)';
+                    submitBtn.disabled = false;
+                }
+                // ===== END FIREBASE SAVE =====
             });
 
             // Close popup
